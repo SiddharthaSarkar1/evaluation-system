@@ -13,7 +13,7 @@ def extract_paragraphs(pdf_path: str | Path) -> List[str]:
     for page in doc:
 
         # get blocks from the page
-        blocks = page.get_tet("blocks")
+        blocks = page.get_text("blocks")
 
         # sort blocks from top to bottom
         blocks = sorted(blocks, key=lambda b:(b[1], b[0]))
@@ -29,5 +29,10 @@ def extract_paragraphs(pdf_path: str | Path) -> List[str]:
 
 
     return paragraphs
+
+
+# Test
+# print(extract_paragraphs("../pdfs/penguins_data.pdf"))
+# print(len(extract_paragraphs("../pdfs/penguins_data.pdf")))
 
             

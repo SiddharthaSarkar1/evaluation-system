@@ -1,6 +1,7 @@
 python-dotenv
 pymupdf
 langchain
+langchain-core
 langchain-ollama
 langchain-groq
 langchain-mistralai
