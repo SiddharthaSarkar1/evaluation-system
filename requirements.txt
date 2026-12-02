@@ -1,0 +1,11 @@
+python-dotenv
+pymupdf
+langchain
+langchain-ollama
+langchain-groq
+langchain-mistralai
+langchain-google-genai
+langchain-cohere
+langchain-text-splitters
+numpy
+pandas
