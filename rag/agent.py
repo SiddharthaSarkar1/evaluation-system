@@ -17,8 +17,14 @@ llm = ChatOllama(
 
 llm2 = ChatOllama(
     model="gemma4:latest",
-     temperature=0,
-     base_url=ollama_remote_base_url
+    temperature=0,
+    base_url=ollama_remote_base_url
+)
+
+llm3 = ChatOllama(
+    model="deepseek-r1:14b",
+    temperature=0,
+    base_url=ollama_remote_base_url
 )
 
 agent = create_agent(
@@ -46,7 +52,13 @@ def ask(question) -> dict:
     )
 
     print(result)
-    structured_response = result["structured_response"]
+    structured_response = result.get("structured_response")
+
+    if structured_response is None:
+        return {
+            "answer": "Agent failed to return a structured response.",
+            "context": [],
+        }
 
     return{
         "answer": structured_response.answer,
@@ -55,4 +67,4 @@ def ask(question) -> dict:
 
 
 # Test
-print(ask("What is the diet of Penguins according to data?"))
+# print(ask("What is the diet of Penguins according to data?"))
