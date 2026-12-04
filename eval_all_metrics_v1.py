@@ -1,4 +1,3 @@
-
 import json
 from deepeval.metrics import (
     AnswerRelevancyMetric,
@@ -18,24 +17,16 @@ ollama_model = OllamaModel(
 with open("results1.jsonl", "r", encoding="utf-8") as file:
     results = [json.loads(line) for line in file]
 
-evaluated_resuls = []
+evaluated_results = []
 
 for i, result in enumerate(results, start=1):
     print(f"\n Evaluating test {i}/{len(results)}")
-
-    rag_context = result.get("rag_context")
-    retrieval_context_list = None
-    if rag_context:
-        if isinstance(rag_context[0], dict):
-            retrieval_context_list = [doc.get('page_content') for doc in rag_context]
-        else:
-            retrieval_context_list = rag_context
-
+    
     test_case = LLMTestCase(
         input=result["question"],
-        actual_output=result["expected_answer"],
-        expected_output=result["rag_answer"],
-        retrieval_context=[retrieval_context_list],
+        actual_output=result["rag_answer"],
+        expected_output=result["expected_answer"],
+        retrieval_context=[result["rag_context"] if result["rag_context"] else "None"],
     )
 
     answer_relevancy = AnswerRelevancyMetric(model=ollama_model, threshold=0.7)
@@ -66,7 +57,7 @@ for i, result in enumerate(results, start=1):
         "correctness": correctness.score,
     }
 
-    evaluated_resuls.append(evaluated_result)
+    evaluated_results.append(evaluated_result)
 
     print("Answer Relevancy: ", answer_relevancy.score)
     print("faithfulness: ", faithfulness.score)
